@@ -3,6 +3,8 @@ package edu.itc.shop.web;
 import java.util.List;
 
 import edu.itc.shop.service.ProductNotFoundException;
+import edu.itc.shop.service.InsufficientStockException;
+import edu.itc.shop.service.PriceUnavailableException;
 import edu.itc.shop.service.ProductService;
 import edu.itc.shop.security.JwtService;
 import edu.itc.shop.security.SecurityConfig;
@@ -18,6 +20,7 @@ import org.springframework.security.test.context.support.WithMockUser;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.assertj.MockMvcTester;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
+import org.springframework.dao.DataIntegrityViolationException;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.BDDMockito.given;
@@ -94,5 +97,48 @@ class ProductControllerTest {
     void requestWithoutUserIsUnauthorized() {
         assertThat(mvc.get().uri("/api/products"))
                 .hasStatus(HttpStatus.UNAUTHORIZED);
+    }
+
+    @Test
+    @WithMockUser(roles = "ADMIN")
+    void insufficientStockReturnsConflictProblem() {
+        given(service.restock(1L, -5)).willThrow(new InsufficientStockException(1L, 2, 5));
+
+        assertThat(mvc.perform(MockMvcRequestBuilders.patch("/api/products/1/stock?delta=-5")
+                        .with(csrf())))
+                .hasStatus(HttpStatus.CONFLICT)
+                .hasContentType(MediaType.APPLICATION_PROBLEM_JSON);
+    }
+
+    @Test
+    @WithMockUser(roles = "ADMIN")
+    void unavailablePriceReturnsServiceUnavailableProblem() {
+        given(service.create(org.mockito.ArgumentMatchers.any()))
+                .willThrow(new PriceUnavailableException("The price API is unavailable"));
+
+        assertThat(mvc.perform(MockMvcRequestBuilders.post("/api/products")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"sku": "KB-01", "name": "Keyboard"}
+                                """)))
+                .hasStatus(HttpStatus.SERVICE_UNAVAILABLE)
+                .hasContentType(MediaType.APPLICATION_PROBLEM_JSON);
+    }
+
+    @Test
+    @WithMockUser(roles = "ADMIN")
+    void duplicateSkuReturnsConflictProblem() {
+        given(service.create(org.mockito.ArgumentMatchers.any()))
+                .willThrow(new DataIntegrityViolationException("duplicate"));
+
+        assertThat(mvc.perform(MockMvcRequestBuilders.post("/api/products")
+                        .with(csrf())
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("""
+                                {"sku": "KB-01", "name": "Keyboard"}
+                                """)))
+                .hasStatus(HttpStatus.CONFLICT)
+                .hasContentType(MediaType.APPLICATION_PROBLEM_JSON);
     }
 }

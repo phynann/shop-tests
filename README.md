@@ -1,11 +1,10 @@
 # shop-tests
 
-The starter project of **Lab-06: Testing in Java Web Applications (JUnit, Mockito)**.
+The project for **Lab-06: Testing in Java Web Applications (JUnit, Mockito)**.
 
-It is a small shop application that works, and it has **no tests at all**. Writing them is the lab:
-`src/test` is empty on purpose.
+It is a small shop application with unit, slice, integration, and external-client tests.
 
-> CI status: _add the link to your green GitHub Actions run here (Task 5)._
+> [![CI](https://github.com/phynann/shop-tests/actions/workflows/ci.yml/badge.svg)](https://github.com/phynann/shop-tests/actions/workflows/ci.yml)
 
 ## What you need
 
@@ -23,7 +22,7 @@ unzip shop-tests.zip && cd shop-tests
 chmod +x mvnw                    # macOS and Linux only: a zip file loses the "executable" flag
 git init && git add . && git commit -m "starter"
 
-./mvnw -q verify                 # BUILD SUCCESS, there are no tests yet
+./mvnw verify                    # run the test suite and JaCoCo coverage gate
 ./mvnw spring-boot:run           # the application on http://localhost:8080
 ```
 
