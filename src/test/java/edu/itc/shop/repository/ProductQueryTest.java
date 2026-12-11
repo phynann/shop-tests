@@ -1,0 +1,21 @@
+package edu.itc.shop.repository;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.data.jpa.test.autoconfigure.DataJpaTest;
+import org.springframework.test.context.jdbc.Sql;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+@DataJpaTest
+class ProductQueryTest {
+
+    @Autowired
+    ProductRepository repo;
+
+    @Test
+    @Sql("/fixtures/products.sql")
+    void countsProductsBelowPriceThreshold() {
+        assertThat(repo.countByPriceCentsLessThan(2000)).isEqualTo(2);
+    }
+}

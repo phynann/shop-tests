@@ -20,10 +20,14 @@ Paste the `UnnecessaryStubbingException` message here, then say how you fixed th
 
 | Test class | Kind | Time |
 |------------|------|------|
-| MoneyTest | unit | |
-| ProductControllerTest | web slice | |
-| ProductRepositoryTest | JPA slice | |
-| JwtFilterTest | web slice with security | |
+| MoneyTest | unit | Not available: Task 1 test/report is absent from this checkout |
+| ProductControllerTest | web slice | 0.222 s |
+| ProductRepositoryTest | JPA slice | 0.209 s |
+| ProductQueryTest | JPA slice with SQL fixture | 1.366 s |
+| JwtFilterTest | web slice with security | 1.802 s |
+
+The slice-test timings are Surefire's per-class elapsed times. A direct timing comparison
+with Task 1 is not possible because its `MoneyTest` and test report are not present here.
 
 ## Task 5: coverage
 
