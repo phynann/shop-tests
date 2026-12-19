@@ -13,8 +13,16 @@ Do not fix them yet: write down the class, what you expected and what happened. 
 Paste the `UnnecessaryStubbingException` message here, then say how you fixed the test.
 
 ```text
-
+[ERROR] ProductServiceTest.getReturnsExistingProduct
+org.mockito.exceptions.misusing.UnnecessaryStubbingException:
+Unnecessary stubbings detected.
+Clean & maintainable test code requires zero unnecessary code.
+Following stubbings are unnecessary (click to navigate to relevant line of code):
+  1. -> at edu.itc.shop.service.ProductServiceTest.getReturnsExistingProduct(ProductServiceTest.java:61)
+Please remove unnecessary stubbings or use 'lenient' strictness. More info: javadoc for UnnecessaryStubbingException class.
 ```
+
+Fixed by removing the unnecessary stubbing of `prices.currentPrice(...)` from `getReturnsExistingProduct()` — `get()` never calls the price client, so the stub was dead code. After removal, all 7 tests pass.
 
 ## Task 4: how long do the tests take?
 
