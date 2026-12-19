@@ -145,9 +145,11 @@ Three things that are easy to miss:
 ## Running the tests
 
 ```bash
-./mvnw test                      # unit and slice tests (Surefire)
+./mvnw test                      # unit and slice tests (Surefire, excludes @Tag("e2e"))
 ./mvnw verify                    # after Task 5: also the *IT classes (Failsafe) and the coverage gate
 ./mvnw test -Dtest=MoneyTest     # one class
+./mvnw test -Dgroups=e2e         # Playwright end-to-end test (starts app on a random port with dev profile)
+./mvnw test -Dgroups=e2e -Dshop.url=http://localhost:8080   # or point at an already-running app
 ```
 
-Describe here how to run your end-to-end test when you do the challenge.
+The end-to-end test (`edu.itc.shop.e2e.ProductPageE2E`) is tagged `@Tag("e2e")` and excluded from the default build via the `default-exclude-e2e` Maven profile. Pass `-Dgroups=e2e` to run it in headless Chromium (Playwright downloads Chromium automatically on the first run; optionally pass `-Dshop.url=...` when running against `./mvnw spring-boot:run`).
