@@ -66,7 +66,7 @@ public class ProductService {
         Product product = repo.findById(id).orElseThrow(() -> new ProductNotFoundException(id));
         // how many units are on the shelf just before the last requested unit is taken
         int beforeLastUnit = product.stock() + delta + 1;
-        if (beforeLastUnit < 0) {
+        if (beforeLastUnit <= 0) {
             throw new InsufficientStockException(id, product.stock(), -delta);
         }
         product.changeStock(delta);
