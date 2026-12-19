@@ -139,6 +139,13 @@
       <artifactId>spring-boot-resttestclient</artifactId>
       <scope>test</scope>
     </dependency>
+    <!-- Pact JVM consumer contract testing -->
+    <dependency>
+      <groupId>au.com.dius.pact.consumer</groupId>
+      <artifactId>junit5</artifactId>
+      <version>4.6.16</version>
+      <scope>test</scope>
+    </dependency>
   </dependencies>
 
   <build>
