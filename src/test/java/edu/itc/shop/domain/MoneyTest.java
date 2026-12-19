@@ -36,6 +36,14 @@ class MoneyTest {
     }
 
     @Test
+    @DisplayName("zero amount is allowed")
+    void zeroAmountIsAllowed() {
+        Money zero = Money.of("0");
+        assertEquals(new BigDecimal("0.00"), zero.amount());
+        assertEquals(Money.ZERO, zero);
+    }
+
+    @Test
     @DisplayName("a negative amount is rejected")
     void negativeAmountIsRejected() {
         IllegalArgumentException ex =

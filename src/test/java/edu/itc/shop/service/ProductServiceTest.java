@@ -75,7 +75,8 @@ class ProductServiceTest {
         assertThat(service.restock(1L, -2).stock()).isEqualTo(3);
         assertThat(service.restock(1L, -3).stock()).isZero();
         assertThatThrownBy(() -> service.restock(1L, -2))
-                .isInstanceOf(InsufficientStockException.class);
+                .isInstanceOf(InsufficientStockException.class)
+                .hasMessage("Product 1 has 0 in stock, cannot remove 2");
         assertThatThrownBy(() -> service.restock(999L, 1))
                 .isInstanceOf(ProductNotFoundException.class);
     }

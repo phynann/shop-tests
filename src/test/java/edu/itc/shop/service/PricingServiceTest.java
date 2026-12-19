@@ -79,4 +79,13 @@ class PricingServiceTest {
     void emptyCountryAddsNoVat() {
         assertEquals(Money.of("10.00"), service.gross(Money.of("10.00"), ""));
     }
+
+    @Test
+    @DisplayName("discounted() enforces minimum 0.01 unless 100% off or net is 0.00")
+    void discountedHandlesRoundingAndBoundaries() {
+        assertEquals(Money.of("100.00"), service.discounted(Money.of("100.00"), edu.itc.shop.domain.Percent.of(0)));
+        assertEquals(Money.of("0.01"), service.discounted(Money.of("0.01"), edu.itc.shop.domain.Percent.of(50)));
+        assertEquals(Money.ZERO, service.discounted(Money.of("10.00"), edu.itc.shop.domain.Percent.of(100)));
+        assertEquals(Money.ZERO, service.discounted(Money.ZERO, edu.itc.shop.domain.Percent.of(50)));
+    }
 }

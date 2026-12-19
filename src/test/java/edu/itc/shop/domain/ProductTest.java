@@ -23,11 +23,14 @@ class ProductTest {
 
     @Test
     void recordsCreationTimeAndChangesStock() {
-        Product product = new Product("KB-01", "Keyboard", 4990, 5);
+        Product product = new Product("KB-01", "Keyboard", 0);
         Instant createdAt = Instant.parse("2026-01-01T00:00:00Z");
         product.created(createdAt);
+        product.changeStock(5);
         product.changeStock(-2);
 
+        assertThat(product.id()).isNull();
+        assertThat(product.priceCents()).isZero();
         assertThat(product.createdAt()).isEqualTo(createdAt);
         assertThat(product.stock()).isEqualTo(3);
     }
